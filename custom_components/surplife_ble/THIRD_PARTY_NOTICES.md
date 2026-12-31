@@ -1,6 +1,7 @@
 # Third-party copyright notices
 
-This integration includes code and animation assets derived from MIT-licensed projects.
+This integration includes code and animation assets derived from MIT-licensed projects and
+one public-domain text logo.
 
 ## dsalaj/surplife-matrix-ble
 
@@ -28,6 +29,16 @@ the 96x16 support.
 Source: https://github.com/oliv3r/ha-surplife-ble (branch `iotbt-curtain-c2`)
 
 Curtain support is based on Olliver Schinagl's curtain work (MIT).
+
+## One Piece logo
+
+Source: https://commons.wikimedia.org/wiki/File:One_piece_logo.svg
+
+The One Piece logo animation uses the public-domain text logo from Wikimedia Commons,
+rasterized from the 400x85 SVG at an 11-pixel logo height and centered on a 90x12 animated
+dark-ocean background with a blue wave, gold shimmer sweep, and gentle brightness pulse. It
+is encoded as 60 frames at 100 ms per frame through the integration's safe GIF encoder.
+One Piece is a trademark of Eiichiro Oda/Shueisha.
 
 ## Protocol research acknowledgements
 

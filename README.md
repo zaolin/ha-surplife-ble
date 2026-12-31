@@ -383,7 +383,7 @@ A supported matrix panel gets five entities on one device:
 | Light | Power and brightness only |
 | Matrix screen (media player) | Encodes and uploads images and GIFs |
 | Animation speed (number) | GIF playback speed, 1 to 100 |
-| Matrix animation (select) | Plays one of the eighteen bundled animations |
+| Matrix animation (select) | Plays one of the nineteen bundled animations |
 | Clock style (select) | One of the panel's eight firmware clock styles |
 
 The config flow stores the panel geometry reported by its init handshake. For example,
@@ -416,7 +416,8 @@ Home Assistant restart.
 **Bundled animations.** Every bundled Matrix animation is 60 frames at 100 ms per frame:
 a seamless 6-second loop at 10 fps. The stored sources are 90x12 and the integration converts
 them to the panel's reported grid. `Ambient cyberpunk` and `CYBE glitch` were resampled from
-90 to 60 frames; the other sixteen loops are generated locally or bundled as 60-frame sources.
+90 to 60 frames; the other seventeen animations are generated locally or bundled as 60-frame
+sources.
 
 | Animation | Preview | What it does |
 |---|---|---|
@@ -438,6 +439,7 @@ them to the panel's reported grid. `Ambient cyberpunk` and `CYBE glitch` were re
 | Synthwave Grid | <img src="docs/images/matrix-animations/synthwave-grid.gif" width="270" alt="Synthwave Grid preview"> | A neon sunset, stars and a moving perspective grid. |
 | Equalizer | <img src="docs/images/matrix-animations/equalizer.gif" width="270" alt="Equalizer preview"> | Colorful equalizer bars bounce in rhythm. |
 | Lava Lamp | <img src="docs/images/matrix-animations/lava-lamp.gif" width="270" alt="Lava Lamp preview"> | Glowing lava blobs drift and merge. |
+| One Piece | <img src="docs/images/matrix-animations/one-piece.gif" width="270" alt="One Piece preview"> | A gold One Piece logo shimmers over a looping ocean wave background. |
 
 The previews are rendered from the bundled assets and show the 90×12 source scaled up; the
 panel scales them to its reported geometry.
@@ -734,6 +736,11 @@ tests and the protocol investigation workflow.
 - Protocol research acknowledgements: `lightinglibs/flux_led` (LGPL-3.0),
   `Bluetooth-Devices/led-ble`, `rabidpaperclip/magichome2-ble` (MIT), and
   `8none1/lednetwf_ble` (MIT).
+- The `One Piece` logo animation uses the public-domain text logo from
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:One_piece_logo.svg),
+  composited on an animated ocean background; One Piece is a trademark of Eiichiro
+  Oda/Shueisha. Asset derivation details are in
+  `custom_components/surplife_ble/THIRD_PARTY_NOTICES.md`.
 
 A packaged copy of the third-party notices ships with the integration in
 `custom_components/surplife_ble/THIRD_PARTY_NOTICES.md`. The MIT License below applies to

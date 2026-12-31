@@ -248,6 +248,7 @@ async def test_matrix_full_ha_entities_services_options_and_unload(
         "Synthwave Grid",
         "Equalizer",
         "Lava Lamp",
+        "One Piece",
     ]
     await animation_select.async_select_option("Rainbow Flow")
     assert coordinator.matrix_media_active

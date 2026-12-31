@@ -19,4 +19,5 @@ MATRIX_ANIMATIONS = {
     "Synthwave Grid": "synthwave_grid.gif",
     "Equalizer": "equalizer.gif",
     "Lava Lamp": "lava_lamp.gif",
+    "One Piece": "onepiece_logo.gif",
 }

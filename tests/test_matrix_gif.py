@@ -333,6 +333,7 @@ def test_inspect_gif_reports_all_envelope_violations_and_dimension_mismatch() ->
         "synthwave_grid.gif",
         "equalizer.gif",
         "lava_lamp.gif",
+        "onepiece_logo.gif",
     ],
 )
 def test_bundled_reference_animation_converts_to_safe_panel_gif(filename: str) -> None:
