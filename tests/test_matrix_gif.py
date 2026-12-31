@@ -7,7 +7,7 @@ import random
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 from custom_components.surplife_ble.core import matrix_gif as gif
 from custom_components.surplife_ble.core.matrix_animations import MATRIX_ANIMATIONS
@@ -312,30 +312,7 @@ def test_inspect_gif_reports_all_envelope_violations_and_dimension_mismatch() ->
         gif.inspect_gif(header + b"\x3b")
 
 
-@pytest.mark.parametrize(
-    "filename",
-    [
-        "ambient_cyberpunk.gif",
-        "cybe_glitch.gif",
-        "wobble_rainbow.gif",
-        "rainbow_flow.gif",
-        "rainbow_wave.gif",
-        "rainbow_prism.gif",
-        "rainbow_pulse.gif",
-        "game_of_life.gif",
-        "inferno.gif",
-        "plasma.gif",
-        "digital_rain.gif",
-        "warp_starfield.gif",
-        "neon_tunnel.gif",
-        "aurora.gif",
-        "fireworks.gif",
-        "synthwave_grid.gif",
-        "equalizer.gif",
-        "lava_lamp.gif",
-        "onepiece_logo.gif",
-    ],
-)
+@pytest.mark.parametrize("filename", list(MATRIX_ANIMATIONS.values()))
 def test_bundled_reference_animation_converts_to_safe_panel_gif(filename: str) -> None:
     root = Path(__file__).parents[1] / "custom_components" / "surplife_ble" / "matrix_animations"
     source = (root / filename).read_bytes()
@@ -355,6 +332,30 @@ def test_bundled_reference_animation_converts_to_safe_panel_gif(filename: str) -
     assert report.local_color_tables == 0
     assert 2 << (output[10] & 7) == 128
     assert set(report.frame_delays_ms) == {100}
+
+
+def test_gear_5_loop_wrap_matches_adjacent_motion() -> None:
+    path = (
+        Path(__file__).parents[1]
+        / "custom_components"
+        / "surplife_ble"
+        / "matrix_animations"
+        / "gear_5.gif"
+    )
+    with Image.open(path) as image:
+        frames = []
+        for index in range(image.n_frames):
+            image.seek(index)
+            frames.append(image.convert("RGB"))
+
+    def change(left: Image.Image, right: Image.Image) -> float:
+        return sum(ImageStat.Stat(ImageChops.difference(left, right)).mean) / 3
+
+    changes = [
+        change(frames[index], frames[(index + 1) % len(frames)]) for index in range(len(frames))
+    ]
+    median = sorted(changes[:-1])[len(changes[:-1]) // 2]
+    assert changes[-1] <= median
 
 
 def test_matrix_animation_catalog_matches_assets_and_readme_previews() -> None:

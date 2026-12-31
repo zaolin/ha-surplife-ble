@@ -1,7 +1,8 @@
 # Third-party copyright notices
 
-This integration includes code and animation assets derived from MIT-licensed projects and
-one public-domain text logo.
+This integration includes code and animation assets derived from MIT-licensed projects,
+one public-domain text logo, and two owner-supplied One Piece images with the terms noted
+below.
 
 ## dsalaj/surplife-matrix-ble
 
@@ -39,6 +40,24 @@ rasterized from the 400x85 SVG at an 11-pixel logo height and centered on a 90x1
 dark-ocean background with a blue wave, gold shimmer sweep, and gentle brightness pulse. It
 is encoded as 60 frames at 100 ms per frame through the integration's safe GIF encoder.
 One Piece is a trademark of Eiichiro Oda/Shueisha.
+
+## One Piece images
+
+`one_piece_banner.gif` is derived from the "One Piece PFP Banner Wallpaper" at
+https://wallpapers.com/wallpapers/one-piece-pfp-banner-kodi78blaifijuwv.html (Wallpapers.com,
+listed as free, attribution required, personal use only). The 300x189 WebP was cropped to
+the logo region, scaled to 48x12, and composited over a 90x12 animated dark-ocean background
+with a blue wave, gold/cyan shimmer sweep and brightness pulse, then encoded as 60 frames at
+100 ms per frame.
+
+`gear_5.gif` is derived from https://wallpapercave.com/wp/wp12819002.jpg (WallpaperCave,
+"Luffy Gear 5 4k Wallpapers"; the site states Copyright (c) WallpaperCave, all rights
+reserved, and no redistribution license is recorded). The 1920x1080 image was scaled to
+90x51 and a 90x12 window pans vertically down and back up over 60 frames at 100 ms per
+frame.
+
+Both source images were supplied by the repository owner for this repository. One Piece and
+its characters are copyrights and trademarks of Eiichiro Oda/Shueisha.
 
 ## Protocol research acknowledgements
 

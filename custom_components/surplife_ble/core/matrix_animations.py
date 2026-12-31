@@ -20,4 +20,6 @@ MATRIX_ANIMATIONS = {
     "Equalizer": "equalizer.gif",
     "Lava Lamp": "lava_lamp.gif",
     "One Piece": "onepiece_logo.gif",
+    "One Piece Banner": "one_piece_banner.gif",
+    "Gear 5": "gear_5.gif",
 }
