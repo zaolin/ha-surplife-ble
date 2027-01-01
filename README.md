@@ -440,8 +440,8 @@ sources.
 | Equalizer | <img src="docs/images/matrix-animations/equalizer.gif" width="270" alt="Equalizer preview"> | Colorful equalizer bars bounce in rhythm. |
 | Lava Lamp | <img src="docs/images/matrix-animations/lava-lamp.gif" width="270" alt="Lava Lamp preview"> | Glowing lava blobs drift and merge. |
 | One Piece | <img src="docs/images/matrix-animations/one-piece.gif" width="270" alt="One Piece preview"> | A gold One Piece logo shimmers over a looping ocean wave background. |
-| One Piece Banner | <img src="docs/images/matrix-animations/one-piece-banner.gif" width="270" alt="One Piece Banner preview"> | The One Piece banner logo glows over a shimmering ocean background. |
-| Gear 5 | <img src="docs/images/matrix-animations/gear-5.gif" width="270" alt="Gear 5 preview"> | A vertical pan across the Gear 5 Luffy artwork with a starfield. |
+| One Piece Banner | <img src="docs/images/matrix-animations/one-piece-banner.gif" width="270" alt="One Piece Banner preview"> | A wide One Piece banner logo glows over a dark shimmering ocean background. |
+| Gear 5 | <img src="docs/images/matrix-animations/gear-5.gif" width="270" alt="Gear 5 preview"> | A close-up of Luffy's face and the GEAR 5 title with smooth zooms and fades. |
 
 The previews are rendered from the bundled assets and show the 90×12 source scaled up; the
 panel scales them to its reported geometry.

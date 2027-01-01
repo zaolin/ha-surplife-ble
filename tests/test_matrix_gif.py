@@ -7,7 +7,7 @@ import random
 from pathlib import Path
 
 import pytest
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageChops, ImageSequence, ImageStat
 
 from custom_components.surplife_ble.core import matrix_gif as gif
 from custom_components.surplife_ble.core.matrix_animations import MATRIX_ANIMATIONS
@@ -355,6 +355,8 @@ def test_gear_5_loop_wrap_matches_adjacent_motion() -> None:
         change(frames[index], frames[(index + 1) % len(frames)]) for index in range(len(frames))
     ]
     median = sorted(changes[:-1])[len(changes[:-1]) // 2]
+    assert min(changes) > 0
+    assert max(changes) <= 6 * median
     assert changes[-1] <= median
 
 
@@ -363,11 +365,14 @@ def test_matrix_animation_catalog_matches_assets_and_readme_previews() -> None:
     assets = root / "custom_components" / "surplife_ble" / "matrix_animations"
     previews = root / "docs" / "images" / "matrix-animations"
     assert {path.name for path in assets.glob("*.gif")} == set(MATRIX_ANIMATIONS.values())
-    expected_previews = {f"{name.lower().replace(' ', '-')}.gif" for name in MATRIX_ANIMATIONS}
-    assert {path.name for path in previews.glob("*.gif")} == expected_previews
+    expected_previews = {
+        f"{name.lower().replace(' ', '-')}.gif": filename
+        for name, filename in MATRIX_ANIMATIONS.items()
+    }
+    assert {path.name for path in previews.glob("*.gif")} == set(expected_previews)
     readme = (root / "README.md").read_text(encoding="utf-8")
     assert readme.count("docs/images/matrix-animations/") == len(MATRIX_ANIMATIONS)
-    for preview_name in expected_previews:
+    for preview_name, filename in expected_previews.items():
         assert f"docs/images/matrix-animations/{preview_name}" in readme
         preview = gif.inspect_gif(
             (previews / preview_name).read_bytes(),
@@ -379,6 +384,16 @@ def test_matrix_animation_catalog_matches_assets_and_readme_previews() -> None:
         assert (preview.width, preview.height) == (270, 36)
         assert preview.frames == 60
         assert set(preview.frame_delays_ms) == {100}
+        with (
+            Image.open(assets / filename) as source,
+            Image.open(previews / preview_name) as rendered,
+        ):
+            assert source.n_frames == rendered.n_frames == 60
+            for source_frame, preview_frame in zip(
+                ImageSequence.Iterator(source), ImageSequence.Iterator(rendered), strict=True
+            ):
+                expected = source_frame.convert("RGB").resize((270, 36), Image.Resampling.NEAREST)
+                assert preview_frame.convert("RGB").tobytes() == expected.tobytes()
 
 
 def test_inspect_gif_reports_violations_without_raising_when_not_strict() -> None:

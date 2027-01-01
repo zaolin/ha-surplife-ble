@@ -46,15 +46,22 @@ One Piece is a trademark of Eiichiro Oda/Shueisha.
 `one_piece_banner.gif` is derived from the "One Piece PFP Banner Wallpaper" at
 https://wallpapers.com/wallpapers/one-piece-pfp-banner-kodi78blaifijuwv.html (Wallpapers.com,
 listed as free, attribution required, personal use only). The 300x189 WebP was cropped to
-the logo region, scaled to 48x12, and composited over a 90x12 animated dark-ocean background
-with a blue wave, gold/cyan shimmer sweep and brightness pulse, then encoded as 60 frames at
-100 ms per frame.
+the logo region (19,48)-(289,145), contrast- and sharpen-enhanced (exact historical
+values not recorded), resized directly from 270x97 to 60x12 (horizontally stretched), and
+composited over a 90x12 animated dark-ocean background with a blue wave, gold/cyan
+shimmer sweep and brightness pulse, then encoded as 60 frames at 100 ms per frame.
 
 `gear_5.gif` is derived from https://wallpapercave.com/wp/wp12819002.jpg (WallpaperCave,
 "Luffy Gear 5 4k Wallpapers"; the site states Copyright (c) WallpaperCave, all rights
-reserved, and no redistribution license is recorded). The 1920x1080 image was scaled to
-90x51 and a 90x12 window pans vertically down and back up over 60 frames at 100 ms per
-frame.
+reserved, and no redistribution license is recorded). Two focal crops are resized directly
+to 90x12 with Lanczos sampling and then enhanced: the face crop interpolates
+(350,230)-(1475,380) to (400,250)-(1400,383) with contrast 1.2, brightness 0.9 and
+sharpness 1.5, while the title crop interpolates (420,700)-(1580,990) to
+(440,708)-(1560,982) using its 4:1 source box stretched to 90x12 with contrast 1.3,
+brightness 0.85 and sharpness 2.0. Across each loop the 60-frame sequence has 24 zoomed
+face frames (the zoom wraps across the loop boundary), 6 face-to-title fade frames mixing
+from 1/7 to 6/7, 22 zoomed title frames, and 8 title-to-face fade frames mixing from 1/9
+to 8/9, at 100 ms per frame.
 
 Both source images were supplied by the repository owner for this repository. One Piece and
 its characters are copyrights and trademarks of Eiichiro Oda/Shueisha.
